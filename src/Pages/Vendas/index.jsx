@@ -57,12 +57,29 @@ export default function Vendas(){
         setDialogVenda(true)
     }
 
+    async function diminuirEstoque(venda){
+        for (let i = 0; i < venda.produtos.length; i++) {
+            const item = venda.produtos[i]
+
+            const resposta = await api.get(`/produtos/${item.idProduto}`)
+            const produto = resposta.data
+
+            
+            await api.put(`/produtos/${item.idProduto}`, {...produto,
+                estoque: produto.estoque - item.quantidade
+            })
+            
+        } 
+    }
+
     async function enviar(venda) {
         await api.post("/vendas", venda)
-        buscarVendas()
+        diminuirEstoque(venda)
         setDialogVenda(false)
         setDialogPreenchido(null)
+        buscarVendas()
     }
+
     
     return<>
     <Paper sx={{ p: 1, mt: 1}}>

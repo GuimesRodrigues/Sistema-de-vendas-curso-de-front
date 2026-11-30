@@ -38,21 +38,27 @@ export default function DialogDetalheVenda(props) {
             )
         )
 
-        Promise.all(produtosNaoCarregados.map(async item => {
-            const retorno = await api.get(`/produtos/${item.idProduto}`)
-            return retorno.data
-        }))
-            .then(produtosEncontrados => {
+        async function carregarProdutos() {
+            try {
+                const produtosEncontrados = await Promise.all(
+                    produtosNaoCarregados.map(async item => {
+                        const retorno = await api.get(`/produtos/${item.idProduto}`)
+                        return retorno.data
+                    })
+                )
+
                 if (ativo) {
                     setProdutosDetalhe(produtosEncontrados)
                     setErroProdutos(null)
                 }
-            })
-            .catch(() => {
+            } catch {
                 if (ativo) {
                     setErroProdutos("Não foi possível carregar os preços de todos os produtos.")
                 }
-            })
+            }
+        }
+
+        carregarProdutos()
 
         return () => {
             ativo = false
@@ -66,6 +72,7 @@ export default function DialogDetalheVenda(props) {
                 idProduto: produto.id,
                 nomeProduto: produto.nome,
                 valorProduto: produto.valor,
+                estoqueDisponivel: Number(produto.estoque),
                 quantidade: 1
             }
         ])
@@ -169,6 +176,41 @@ export default function DialogDetalheVenda(props) {
 
         if (itens.some(item => Number(item.quantidade) < 1)) {
             setErro(<Alert severity="error">A quantidade deve ser maior que zero.</Alert>)
+            return
+        }
+
+        const quantidadesPorProduto = new Map()
+        for (const item of itens) {
+            const idProduto = String(item.idProduto)
+            quantidadesPorProduto.set(
+                idProduto,
+                (quantidadesPorProduto.get(idProduto) || 0) + Number(item.quantidade)
+            )
+        }
+
+        const estoqueIndisponivel = itens.find(item =>
+            !Number.isFinite(item.estoqueDisponivel)
+        )
+        if (estoqueIndisponivel) {
+            setErro(
+                <Alert severity="error">
+                    Não foi possível verificar o estoque de {estoqueIndisponivel.nomeProduto}.
+                </Alert>
+            )
+            return
+        }
+
+        const produtoSemEstoque = itens.find(item =>
+            quantidadesPorProduto.get(String(item.idProduto)) > item.estoqueDisponivel
+        )
+        if (produtoSemEstoque) {
+            setErro(
+                <Alert severity="error">
+                    Estoque insuficiente para {produtoSemEstoque.nomeProduto}.
+                    Disponível: {produtoSemEstoque.estoqueDisponivel}.
+                    Solicitado: {quantidadesPorProduto.get(String(produtoSemEstoque.idProduto))}.
+                </Alert>
+            )
             return
         }
 

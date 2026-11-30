@@ -3,7 +3,7 @@
     {
       "nome": "Notebook Dell XPS 15",
       "valor": "7800",
-      "estoque": "8",
+      "estoque": 3,
       "id": "Dgseo32jZSk"
     },
     {
@@ -1823,6 +1823,18 @@
       "valor": 400,
       "estoque": 30,
       "id": "Bla1610fdYw"
+    },
+    {
+      "nome": "Cadeira gamer hype G",
+      "valor": 600,
+      "estoque": 3,
+      "id": "Gx_rSyJKqv8"
+    },
+    {
+      "nome": "web can do mario",
+      "valor": 600,
+      "estoque": 1,
+      "id": "i5afY_sd6n8"
     }
   ],
   "clientes": [
@@ -1927,6 +1939,142 @@
       ],
       "data": "2026-11-20T04:42:40.635Z",
       "id": "yYDOzUXLva8"
+    },
+    {
+      "idCliente": "5hOKdLp0mnj",
+      "produtos": [
+        {
+          "idProduto": "BZUM9kFdsPJ",
+          "quantidade": 1
+        }
+      ],
+      "data": "2024-02-12T18:50:00.000Z",
+      "id": "yKl65J-zkQI"
+    },
+    {
+      "idCliente": "5hOKdLp0mnj",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 4
+        }
+      ],
+      "data": "2025-07-13T18:50:00.000Z",
+      "id": "-hatQ4WZqcg"
+    },
+    {
+      "idCliente": "8a0HHXRzCbE",
+      "produtos": [
+        {
+          "idProduto": "Bla1610fdYw",
+          "quantidade": 2
+        },
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 2
+        }
+      ],
+      "data": "2025-07-13T18:50:00.000Z",
+      "id": "PQkOUGOk-GU"
+    },
+    {
+      "idCliente": "5hOKdLp0mnj",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 1
+        }
+      ],
+      "data": "2025-07-13T18:50:00.000Z",
+      "id": "abEZJm20qCI"
+    },
+    {
+      "idCliente": "5hOKdLp0mnj",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 1
+        }
+      ],
+      "data": "2025-07-13T18:50:00.000Z",
+      "id": "anuPNp5xNgo"
+    },
+    {
+      "idCliente": "YJyqyTIo4Qg",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 2
+        }
+      ],
+      "data": "2025-12-23T21:20:00.000Z",
+      "id": "LB0ItVUiPHg"
+    },
+    {
+      "idCliente": "YJyqyTIo4Qg",
+      "produtos": [
+        {
+          "idProduto": "Bla1610fdYw",
+          "quantidade": 1
+        }
+      ],
+      "data": "2025-12-23T21:20:00.000Z",
+      "id": "9kI3sqpEW9I"
+    },
+    {
+      "idCliente": "YJyqyTIo4Qg",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 1
+        }
+      ],
+      "data": "2025-07-13T21:20:00.000Z",
+      "id": "odHgHSVFQsE"
+    },
+    {
+      "idCliente": "adghgcQcfts",
+      "produtos": [
+        {
+          "idProduto": "Dgseo32jZSk",
+          "quantidade": 2
+        }
+      ],
+      "data": "2025-12-23T21:20:00.000Z",
+      "id": "rIuRCjnQz3o"
+    },
+    {
+      "idCliente": "adghgcQcfts",
+      "produtos": [
+        {
+          "idProduto": "Dgseo32jZSk",
+          "quantidade": 5
+        }
+      ],
+      "data": "2025-12-23T21:20:00.000Z",
+      "id": "k0mbLyuHpuA"
+    },
+    {
+      "idCliente": "YJyqyTIo4Qg",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 3
+        }
+      ],
+      "data": "2025-07-13T21:20:00.000Z",
+      "id": "umOFoOfBjDg"
+    },
+    {
+      "idCliente": "YJyqyTIo4Qg",
+      "produtos": [
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 2
+        }
+      ],
+      "data": "2025-12-23T21:20:00.000Z",
+      "id": "uTazHYWmnxM"
     }
   ],
   "users": [
@@ -1934,6 +2082,11 @@
       "id": "AolIvMyg_j0",
       "username": "admin",
       "password": "$2b$10$qu5X.d/1AQP9h7SRIHa4i.Zj7xC0GoV2CLlncpdXivuWi8R53dTBS"
+    },
+    {
+      "username": "admin1",
+      "password": "$2b$10$ejc2t8t1JCkC9ttp76KF6.DhCiPJxEoC3MSBifr.5e3QyWcnGHTmu",
+      "id": "5Ican1-hnEA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
