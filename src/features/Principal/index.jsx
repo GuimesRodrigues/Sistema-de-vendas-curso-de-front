@@ -21,7 +21,7 @@ function RotaProtegida(props){
 export default function Principal(){
     const [carregando, setCarregando] = useState(true)
     const [usuario, setUsuario] = useState(null)
-    const livres = ["/login","/"]
+    const livres = ["/login"]
     let location = useLocation()
     let navegador = useNavigate()
     async function mudouRota(){

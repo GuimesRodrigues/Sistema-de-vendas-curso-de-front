@@ -49,7 +49,7 @@ export default function Produtos() {
     }
 
     return <>
-        <Paper sx={{ p: 1, mt: 1}}>
+        <Paper  sx={{ p: 1, mt: 1 }}>
             <Typography sx={{ p: 1, mt: 1 }} align="center" variant="h4">Gestão de Produtos</Typography>
             {dialogProdutoAberto &&
                 <DialogProduto

@@ -2,7 +2,7 @@ import { Alert, AppBar, Box, Button, IconButton, Menu as MenuMT, MenuItem, Toolb
 import Venda from '@mui/icons-material/Storefront';
 import { useNavigate, Link } from "react-router";
 import { useState } from "react";
-import AccountCircleOutlined from "@mui/icons-material/AccountCircleOutlined";
+import Avatar from '@mui/material/Avatar';
 import api from "../../services/api";
 
 export default function Menu(props){
@@ -29,7 +29,7 @@ export default function Menu(props){
     }
 
     return <>
-        <AppBar position="static">
+        <AppBar color="error" position="static">
             <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
                 <Toolbar sx={{ width: "100%" }}>
                     <IconButton onClick={() => navegador("/home")} >
@@ -53,7 +53,7 @@ export default function Menu(props){
                         onClick={(evento) => setAncoraPerfil(evento.currentTarget)}
                         size="large"
                         sx={{ ml: "auto" }}>
-                        <AccountCircleOutlined color="secondary" fontSize="large" />
+                       <Avatar>AD</Avatar>
                     </IconButton>
                     <MenuMT
                         anchorEl={ancoraPerfil}

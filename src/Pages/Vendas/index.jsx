@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import api from "../../services/api";
 import TabelaVendas from "./TabelaVendas";
 import DialogDetalheVenda from "./DialogDetalheVenda";
+import DialogCadastrarVenda from "./DialogCadastrarVenda";
 export default function Vendas(){
     const [vendas,setVendas] = useState([])
     const [paginacao, setPaginacao] = useState({pagina:1,totalPagina:1})
-    const [dialogPreenchido,setDialogPreenchido] = useState(null)
-    const [dialogVenda, setDialogVenda] = useState(false)
+    const [vendaSelecionada, setVendaSelecionada] = useState(null)
+    const [dialogCadastro, setDialogCadastro] = useState(false)
+    const [dialogDetalhes, setDialogDetalhes] = useState(false)
     const [clientes, setClientes] = useState([])
     const [produtos, setProdutos] = useState([])
 
@@ -53,8 +55,8 @@ export default function Vendas(){
     
     async function abrirDetalhes(id){
         const retorno= await api.get(`/vendas/${id}`)
-        setDialogPreenchido(retorno.data)
-        setDialogVenda(true)
+        setVendaSelecionada(retorno.data)
+        setDialogDetalhes(true)
     }
 
     async function diminuirEstoque(venda){
@@ -75,8 +77,7 @@ export default function Vendas(){
     async function enviar(venda) {
         await api.post("/vendas", venda)
         diminuirEstoque(venda)
-        setDialogVenda(false)
-        setDialogPreenchido(null)
+        setDialogCadastro(false)
         buscarVendas()
     }
 
@@ -85,25 +86,28 @@ export default function Vendas(){
     <Paper sx={{ p: 1, mt: 1}}>
         <Typography sx={{ p: 1, mt: 1 }} align="center" variant="h4">Gestão de Vendas</Typography>
         <br/>
-        {dialogVenda &&
+        {dialogDetalhes &&
                         <DialogDetalheVenda
-                            dialogPreenchido={dialogPreenchido}
+                            open={dialogDetalhes}
+                            dialogPreenchido={vendaSelecionada}
                             clientes={clientes}
                             produtos={produtos}
-                            onEnviar={enviar}
                             onFechar={() => {
-                                setDialogVenda(false)
-                                setDialogPreenchido(null)
+                                setDialogDetalhes(false)
+                                setVendaSelecionada(null)
                             }}
                         />
                     }
+        <DialogCadastrarVenda
+            open={dialogCadastro}
+            produtos={produtos}
+            onEnviar={enviar}
+            onFechar={() => setDialogCadastro(false)}
+        />
         <Button 
         variant="contained"
         color="primary"
-        onClick={() => {
-            setDialogPreenchido(null)
-            setDialogVenda(true)
-        }}>
+        onClick={() => setDialogCadastro(true)}>
 
             Registrar nova venda
 

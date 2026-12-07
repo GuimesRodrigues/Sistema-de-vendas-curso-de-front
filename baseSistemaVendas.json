@@ -1827,14 +1827,20 @@
     {
       "nome": "Cadeira gamer hype G",
       "valor": 600,
-      "estoque": 3,
+      "estoque": 2,
       "id": "Gx_rSyJKqv8"
     },
     {
       "nome": "web can do mario",
       "valor": 600,
-      "estoque": 1,
+      "estoque": 2,
       "id": "i5afY_sd6n8"
+    },
+    {
+      "nome": "mouse gamer redragon storm",
+      "valor": 160,
+      "estoque": 45,
+      "id": "kkP10NdNBD4"
     }
   ],
   "clientes": [
@@ -1862,6 +1868,11 @@
       "nome": "Guilherme Rodrigues",
       "cpf": "601.741.850-57",
       "id": "YJyqyTIo4Qg"
+    },
+    {
+      "nome": "Ribeiro Esmelios",
+      "cpf": "809.594.320-78",
+      "id": "-4_X8GI1dgs"
     }
   ],
   "vendas": [
@@ -2075,6 +2086,36 @@
       ],
       "data": "2025-12-23T21:20:00.000Z",
       "id": "uTazHYWmnxM"
+    },
+    {
+      "idCliente": "YJyqyTIo4Qg",
+      "produtos": [
+        {
+          "idProduto": "i5afY_sd6n8",
+          "quantidade": 1
+        },
+        {
+          "idProduto": "Gx_rSyJKqv8",
+          "quantidade": 1
+        }
+      ],
+      "data": "2025-07-13T21:20:00.000Z",
+      "id": "Zfl9AIc-aYc"
+    },
+    {
+      "idCliente": "-4_X8GI1dgs",
+      "produtos": [
+        {
+          "idProduto": "kkP10NdNBD4",
+          "quantidade": 10
+        },
+        {
+          "idProduto": "i5afY_sd6n8",
+          "quantidade": 2
+        }
+      ],
+      "data": "2026-12-01T18:37:00.000Z",
+      "id": "Ho0a3kNMKHQ"
     }
   ],
   "users": [
@@ -2084,9 +2125,14 @@
       "password": "$2b$10$qu5X.d/1AQP9h7SRIHa4i.Zj7xC0GoV2CLlncpdXivuWi8R53dTBS"
     },
     {
+      "id": "5Ican1-hnEA",
       "username": "admin1",
-      "password": "$2b$10$ejc2t8t1JCkC9ttp76KF6.DhCiPJxEoC3MSBifr.5e3QyWcnGHTmu",
-      "id": "5Ican1-hnEA"
+      "password": "$2b$10$ejc2t8t1JCkC9ttp76KF6.DhCiPJxEoC3MSBifr.5e3QyWcnGHTmu"
+    },
+    {
+      "id": "bpZXinB1qZE",
+      "username": "gui",
+      "password": "$2b$10$SsaHlqM29ZjkQx.2wU7EV./Ej6FTJ7oaVqomVSA8YaLjPLLe.bIOK"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
