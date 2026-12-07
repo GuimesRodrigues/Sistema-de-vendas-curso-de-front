@@ -133,14 +133,13 @@ export default function DialogCadastrarVenda(props) {
             return
         }
 
-        const quantidadesPorProduto = new Map()
-        for (const item of itens) {
+        const quantidadesPorProduto = itens.reduce((quantidades, item) => {
             const idProduto = String(item.idProduto)
-            quantidadesPorProduto.set(
-                idProduto,
-                (quantidadesPorProduto.get(idProduto) || 0) + Number(item.quantidade)
-            )
-        }
+            quantidades[idProduto] =
+                (quantidades[idProduto] || 0) + Number(item.quantidade)
+
+            return quantidades
+        }, Object.create(null))
 
         const estoqueIndisponivel = itens.find(item =>
             !Number.isFinite(item.estoqueDisponivel)
@@ -155,14 +154,14 @@ export default function DialogCadastrarVenda(props) {
         }
 
         const produtoSemEstoque = itens.find(item =>
-            quantidadesPorProduto.get(String(item.idProduto)) > item.estoqueDisponivel
+            quantidadesPorProduto[String(item.idProduto)] > item.estoqueDisponivel
         )
         if (produtoSemEstoque) {
             setErro(
                 <Alert severity="error">
                     Estoque insuficiente para {produtoSemEstoque.nomeProduto}.
                     Disponível: {produtoSemEstoque.estoqueDisponivel}.
-                    Solicitado: {quantidadesPorProduto.get(String(produtoSemEstoque.idProduto))}.
+                    Solicitado: {quantidadesPorProduto[String(produtoSemEstoque.idProduto)]}.
                 </Alert>
             )
             return
